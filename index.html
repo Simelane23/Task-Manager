@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMANAGER — Task OS by Aphiwe Simelane</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" id="site-favicon" href="">
+<style>
+:root{
+  --bg:#0f172a;--bg2:#111c33;--bg3:#17233d;
+  --surface:rgba(30,41,59,0.88);--surface2:rgba(37,52,76,0.96);
+  --border:rgba(148,163,184,0.16);--border2:rgba(148,163,184,0.24);--border3:rgba(226,232,240,0.34);
+  --text:#e5e7eb;--text2:#cbd5e1;--text3:#94a3b8;
+  --neon:#38bdf8;--neon2:#0ea5e9;
+  --neon-glow:rgba(56,189,248,0.18);--neon-glow2:rgba(56,189,248,0.08);
+  --pink:#a78bfa;--pink-glow:rgba(167,139,250,0.14);
+  --amber:#f59e0b;--amber-glow:rgba(245,158,11,0.14);
+  --red:#fb7185;--red-glow:rgba(251,113,133,0.14);
+  --blue:#60a5fa;--blue-glow:rgba(96,165,250,0.14);
+  --green:#34d399;--green-glow:rgba(52,211,153,0.14);
+  --radius:20px;--radius-sm:14px;--radius-xl:26px;
+  --mono:'Poppins',sans-serif;
+  --tr:all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"]{
+  --bg:#edf4ff;--bg2:#e2ecfb;--bg3:#d8e6fb;
+  --surface:rgba(255,255,255,0.92);--surface2:rgba(248,251,255,0.98);
+  --border:rgba(15,23,42,0.10);--border2:rgba(15,23,42,0.16);--border3:rgba(15,23,42,0.24);
+  --text:#172033;--text2:#475569;--text3:#64748b;
+  --neon:#0ea5e9;--neon2:#0284c7;
+  --neon-glow:rgba(14,165,233,0.14);--neon-glow2:rgba(14,165,233,0.08);
+  --pink:#8b5cf6;--pink-glow:rgba(139,92,246,0.12);
+  --amber:#d97706;--amber-glow:rgba(217,119,6,0.12);
+  --red:#e11d48;--red-glow:rgba(225,29,72,0.12);
+  --blue:#2563eb;--blue-glow:rgba(37,99,235,0.12);
+  --green:#059669;--green-glow:rgba(5,150,105,0.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--bg),#020617 80%);color:var(--text);min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden;}
+[data-theme="light"] body{background:linear-gradient(135deg,var(--bg),#dfeefe 82%);}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at top left,var(--neon-glow),transparent 34%),radial-gradient(circle at bottom right,var(--pink-glow),transparent 26%);opacity:.9;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--neon);border-radius:999px;}
+input,select,textarea,button{font-family:'Poppins',sans-serif;}
+
+/* AUTH */
+#auth-screen{position:fixed;inset:0;z-index:1000;background:transparent;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.auth-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 44%,transparent 100%);pointer-events:none;opacity:.55;}
+.auth-box{position:relative;z-index:1;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-xl);padding:2.5rem;box-shadow:0 24px 64px rgba(2,6,23,.34),0 10px 30px var(--neon-glow2);backdrop-filter:blur(16px);animation:floatIn .5s cubic-bezier(.4,0,.2,1);}
+.auth-box::before{content:'';position:absolute;top:0;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:.4rem;}
+.brand-mark{width:46px;height:46px;background:linear-gradient(135deg,var(--surface2),rgba(255,255,255,.04));border:1px solid var(--border2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 12px 28px rgba(2,6,23,.18);overflow:hidden;}
+.brand-mark img,.s-bm img,.dev-av img,.s-av img{width:100%;height:100%;object-fit:cover;display:block;}
+.logo-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--neon),var(--blue));color:#020617;font-weight:800;}
+.brand-name{font-family:var(--mono);font-size:1.45rem;font-weight:700;color:var(--text);letter-spacing:.4px;}
+.auth-sub{font-size:.76rem;color:var(--text3);font-family:var(--mono);margin-bottom:1.8rem;letter-spacing:.4px;}
+.auth-tabs{display:flex;gap:2px;background:var(--bg2);border-radius:var(--radius-sm);padding:3px;margin-bottom:1.5rem;border:1px solid var(--border);}
+.auth-tab{flex:1;padding:8px;border:none;border-radius:6px;background:transparent;color:var(--text2);font-size:.82rem;font-weight:500;cursor:pointer;transition:var(--tr);letter-spacing:.5px;}
+.auth-tab.on{background:var(--neon);color:#020617;font-weight:700;box-shadow:0 8px 20px var(--neon-glow);}
+.fi{margin-bottom:1rem;}
+.fl{font-size:.68rem;font-weight:600;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:5px;font-family:var(--mono);}
+.fx{width:100%;padding:12px 14px;background:rgba(255,255,255,0.02);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:.92rem;outline:none;transition:var(--tr);}
+.fx:focus{border-color:var(--neon);box-shadow:0 0 0 3px var(--neon-glow);}
+.fx::placeholder{color:var(--text3);}
+.btn-neon{width:100%;padding:12px;margin-top:.5rem;background:var(--neon);border:none;border-radius:999px;color:#020617;font-size:.9rem;font-weight:700;cursor:pointer;transition:var(--tr);letter-spacing:.3px;}
+.btn-neon:hover{box-shadow:0 0 24px var(--neon-glow);transform:translateY(-1px);}
+.auth-err{color:var(--red);font-size:.74rem;margin-top:4px;display:none;font-family:var(--mono);}
+.auth-foot{text-align:center;margin-top:1.5rem;font-size:.72rem;color:var(--text3);font-family:var(--mono);}
+.auth-foot a{color:var(--neon);text-decoration:none;}
+
+/* APP */
+#app{display:none;min-height:100vh;}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.2rem .8rem;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:100;backdrop-filter:blur(14px);}
+.sidebar::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--neon),transparent);opacity:.18;}
+.s-brand{display:flex;align-items:center;gap:10px;padding:0 .5rem 1.5rem;}
+.s-bm{width:38px;height:38px;background:linear-gradient(135deg,var(--surface2),rgba(255,255,255,.04));border:1px solid var(--border2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 12px 24px rgba(2,6,23,.16);flex-shrink:0;overflow:hidden;}
+.s-bn{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--text);letter-spacing:.6px;}
+.s-sec{font-family:var(--mono);font-size:.6rem;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;padding:0 .75rem;margin:.8rem 0 .3rem;}
+.si{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--tr);color:var(--text2);font-size:.85rem;font-weight:500;border:none;background:none;width:100%;text-align:left;position:relative;}
+.si:hover{color:var(--text);background:rgba(255,255,255,0.04);transform:translateX(3px);}
+.si.on{color:var(--neon);background:var(--neon-glow2);}
+.si.on::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:var(--neon);border-radius:0 2px 2px 0;box-shadow:0 0 8px var(--neon-glow);}
+.sico{font-size:.9rem;width:18px;text-align:center;flex-shrink:0;}
+.sbadge{margin-left:auto;font-size:.63rem;font-weight:700;background:var(--neon);color:#000;padding:1px 6px;border-radius:10px;font-family:var(--mono);}
+.sbadge.w{background:var(--amber);}
+.sdiv{height:1px;background:var(--border);margin:.7rem .5rem;}
+.s-user{margin-top:auto;padding:10px;background:var(--bg2);border-radius:var(--radius-sm);border:1px solid var(--border2);display:flex;align-items:center;gap:9px;}
+.s-av{width:30px;height:30px;border-radius:50%;background:var(--neon);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#000;flex-shrink:0;font-family:var(--mono);}
+.s-un{font-size:.8rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.s-ue{font-size:.63rem;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);}
+.s-out{width:26px;height:26px;border:1px solid var(--border2);background:none;border-radius:6px;color:var(--text3);cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;}
+.s-out:hover{background:var(--red-glow);color:var(--red);border-color:var(--red);}
+
+/* SEARCH BAR (elevated above topbar) */
+.search-bar{background:transparent;border-bottom:1px solid var(--border2);padding:.7rem 1.5rem;display:flex;align-items:center;gap:10px;backdrop-filter:blur(10px);}
+.search-hint{font-family:var(--mono);font-size:.6rem;color:var(--text3);letter-spacing:1px;flex-shrink:0;}
+#s-input{flex:1;max-width:480px;padding:10px 14px;background:var(--surface);border:1px solid var(--border2);border-radius:999px;color:var(--text);font-size:.85rem;outline:none;transition:var(--tr);font-family:var(--mono);box-shadow:0 10px 24px rgba(2,6,23,.08);}
+#s-input::placeholder{color:var(--text3);}
+#s-input:focus{border-color:var(--neon);box-shadow:0 0 0 2px var(--neon-glow);}
+.search-shortcut{margin-left:auto;font-family:var(--mono);font-size:.6rem;color:var(--text3);}
+
+/* TOPBAR */
+.topbar{background:transparent;border-bottom:1px solid var(--border);padding:.9rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:90;backdrop-filter:blur(14px);}
+.tb-title{flex:1;font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--text);letter-spacing:.8px;text-transform:uppercase;}
+.tb-title span{color:var(--text3);}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tb-btn{width:40px;height:40px;border:1px solid var(--border2);background:var(--surface);border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(--text2);transition:var(--tr);box-shadow:0 10px 24px rgba(2,6,23,.08);}
+.tb-btn:hover{border-color:var(--neon);color:var(--neon);}
+.tb-add{display:flex;align-items:center;gap:7px;padding:10px 18px;background:var(--neon);border:none;border-radius:999px;color:#020617;font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--tr);letter-spacing:.3px;white-space:nowrap;box-shadow:0 10px 26px var(--neon-glow);}
+.tb-add:hover{box-shadow:0 0 20px var(--neon-glow);transform:translateY(-1px);}
+
+/* CONTENT */
+.content{padding:1.5rem;overflow-y:auto;background:transparent;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.2rem;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;transition:var(--tr);position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(2,6,23,.08);backdrop-filter:blur(10px);}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--neon);transform:scaleX(0);transition:transform .3s;transform-origin:left;}
+.stat:hover{border-color:var(--border2);transform:translateY(-2px);}
+.stat:hover::after{transform:scaleX(1);}
+.sl{font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:7px;}
+.sv{font-family:var(--mono);font-size:1.8rem;font-weight:600;line-height:1;}
+.cn{color:var(--neon);}.cg{color:var(--green);}.cr{color:var(--red);}.ca{color:var(--amber);}
+
+/* PROGRESS */
+.prog{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:1.2rem;box-shadow:0 12px 30px rgba(2,6,23,.08);backdrop-filter:blur(10px);}
+.prog-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+.prog-l{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);}
+.prog-p{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--neon);}
+.prog-bg{background:var(--bg2);border-radius:3px;height:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--neon),var(--pink));transition:width .6s cubic-bezier(.4,0,.2,1);}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;}
+.sh-t{font-family:var(--mono);font-size:.73rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:8px;}
+.sh-t::before{content:'';width:10px;height:2px;background:var(--neon);border-radius:1px;flex-shrink:0;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;}
+.chip{padding:4px 12px;border-radius:20px;border:1px solid var(--border2);background:none;color:var(--text2);font-size:.7rem;font-weight:500;cursor:pointer;transition:var(--tr);font-family:var(--mono);letter-spacing:.5px;}
+.chip:hover{border-color:var(--neon);color:var(--neon);}
+.chip.on{background:var(--neon);border-color:var(--neon);color:#000;font-weight:700;}
+
+/* TASK CARDS */
+.tasks{display:flex;flex-direction:column;gap:6px;}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;transition:var(--tr);cursor:pointer;animation:fadeUp .2s ease both;position:relative;box-shadow:0 12px 30px rgba(2,6,23,.08);backdrop-filter:blur(10px);}
+.tc::before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:2px;background:transparent;border-radius:0 2px 2px 0;transition:background .2s;}
+.tc:hover{border-color:var(--border3);background:var(--surface2);transform:translateY(-4px);}
+.tc:hover::before{background:var(--neon);}
+.tc.done{opacity:.45;}
+.tc.done .tc-t{text-decoration:line-through;color:var(--text3);}
+.tc-ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border3);background:none;cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.tc-ck:hover{border-color:var(--neon);}
+.tc-ck.on{background:var(--neon);border-color:var(--neon);}
+.tc-ck.on::after{content:'✓';color:#000;font-size:.62rem;font-weight:800;}
+.tc-body{min-width:0;}
+.tc-t{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:3px;word-break:break-word;}
+.tc-d{font-size:.78rem;color:var(--text2);margin-bottom:6px;line-height:1.45;word-break:break-word;}
+.tc-meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.pill{padding:2px 8px;border-radius:4px;font-size:.63rem;font-weight:700;letter-spacing:.5px;font-family:var(--mono);}
+.ph{background:var(--red-glow);color:var(--red);border:1px solid rgba(255,56,100,.2);}
+.pm{background:var(--amber-glow);color:var(--amber);border:1px solid rgba(255,190,11,.2);}
+.pl{background:var(--green-glow);color:var(--green);border:1px solid rgba(34,211,168,.2);}
+.pcat{background:var(--blue-glow);color:var(--blue);border:1px solid rgba(61,155,255,.2);}
+.pd{background:var(--bg2);color:var(--text2);border:1px solid var(--border2);}
+.pa{background:var(--pink-glow);color:var(--pink);border:1px solid rgba(247,0,255,.2);}
+.pem{background:var(--amber-glow);color:var(--amber);border:1px solid rgba(255,190,11,.2);}
+.tc-acts{display:flex;gap:3px;opacity:0;transition:var(--tr);flex-shrink:0;}
+.tc:hover .tc-acts{opacity:1;}
+.tc-ab{width:28px;height:28px;border:none;background:none;border-radius:6px;cursor:pointer;transition:var(--tr);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+.tc-ab:hover{background:var(--bg2);color:var(--text);}
+.tc-ab.del:hover{background:var(--red-glow);color:var(--red);}
+
+/* EMPTY */
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3);}
+.empty-ico{font-size:2rem;margin-bottom:.8rem;opacity:.3;font-family:var(--mono);}
+.empty h3{font-size:.9rem;color:var(--text2);margin-bottom:.4rem;font-family:var(--mono);}
+.empty p{font-size:.76rem;font-family:var(--mono);}
+
+/* MODALS */
+.overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-xl);padding:2rem;box-shadow:0 24px 80px rgba(2,6,23,.35),0 10px 30px var(--neon-glow2);transform:scale(.96) translateY(8px);transition:transform .25s cubic-bezier(.4,0,.2,1);position:relative;backdrop-filter:blur(14px);}
+.modal::before{content:'';position:absolute;top:0;left:25%;right:25%;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.modal-ttl{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--neon);letter-spacing:2px;text-transform:uppercase;}
+.modal-x{width:30px;height:30px;border:1px solid var(--border2);background:none;border-radius:6px;cursor:pointer;color:var(--text2);font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.modal-x:hover{background:var(--red-glow);color:var(--red);border-color:var(--red);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.msel{width:100%;padding:10px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:.85rem;outline:none;transition:var(--tr);cursor:pointer;}
+.msel:focus{border-color:var(--neon);box-shadow:0 0 0 2px var(--neon-glow);}
+.mta{width:100%;padding:10px 12px;min-height:70px;resize:vertical;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:.85rem;outline:none;transition:var(--tr);}
+.mta:focus,.msel:focus,.fx:focus{border-color:var(--neon);box-shadow:0 0 0 2px var(--neon-glow);}
+.mta::placeholder{color:var(--text3);}
+.modal-foot{display:flex;gap:8px;margin-top:1.5rem;}
+.btn-cancel{flex:1;padding:10px;border:1px solid var(--border2);background:none;border-radius:var(--radius-sm);color:var(--text2);font-size:.85rem;font-weight:500;cursor:pointer;transition:var(--tr);}
+.btn-cancel:hover{background:var(--bg2);color:var(--text);}
+.btn-save{flex:2;padding:10px;background:var(--neon);border:none;border-radius:var(--radius-sm);color:#000;font-size:.85rem;font-weight:700;cursor:pointer;transition:var(--tr);}
+.btn-save:hover{box-shadow:0 0 20px var(--neon-glow);transform:translateY(-1px);}
+.alarm-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px;}
+.alarm-row{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
+.alarm-lbl{font-size:.76rem;color:var(--text2);font-family:var(--mono);letter-spacing:.5px;}
+.sw{width:38px;height:20px;background:var(--bg3);border-radius:10px;position:relative;transition:var(--tr);cursor:pointer;flex-shrink:0;border:1px solid var(--border2);}
+.sw.on{background:var(--neon);border-color:var(--neon);}
+.sw::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;transition:var(--tr);}
+.sw.on::after{left:20px;background:#000;}
+.alarm-extra{display:none;margin-top:10px;gap:8px;}
+.alarm-extra.show{display:flex;}
+
+/* TOASTS */
+#toasts{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:320px;}
+.toast{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:flex-start;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);pointer-events:all;animation:slideR .3s ease;font-size:.82rem;}
+.toast.alarm-t{border-left:3px solid var(--pink);}
+.toast.ok{border-left:3px solid var(--neon);}
+.toast.err{border-left:3px solid var(--red);}
+.t-ico{font-size:1rem;flex-shrink:0;margin-top:1px;}
+.t-ttl{font-weight:600;color:var(--text);font-family:var(--mono);font-size:.74rem;letter-spacing:.5px;}
+.t-msg{color:var(--text2);font-size:.72rem;margin-top:2px;line-height:1.4;}
+.t-x{border:none;background:none;color:var(--text3);cursor:pointer;margin-left:auto;font-size:.8rem;padding:1px 3px;flex-shrink:0;}
+
+/* CALENDAR */
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;box-shadow:0 12px 30px rgba(2,6,23,.08);backdrop-filter:blur(10px);}
+.cal-nav{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.cal-nb{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:6px 14px;cursor:pointer;color:var(--text2);transition:var(--tr);font-size:.76rem;font-family:var(--mono);}
+.cal-nb:hover{border-color:var(--neon);color:var(--neon);}
+.cal-nb.today-btn{background:var(--neon-glow);color:var(--neon);border-color:var(--neon);}
+.cal-ml{font-family:var(--mono);font-size:.9rem;font-weight:600;color:var(--neon);letter-spacing:1px;flex:1;text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-dl{text-align:center;font-size:.58rem;color:var(--text3);font-family:var(--mono);padding:5px 2px;letter-spacing:.5px;}
+.cal-d{min-height:76px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 5px;transition:var(--tr);cursor:pointer;}
+.cal-d:hover{border-color:var(--neon);background:var(--surface2);}
+.cal-d.today{border-color:var(--neon);background:var(--neon-glow2);}
+.cal-d.other{opacity:.18;pointer-events:none;}
+.cal-dn{font-size:.66rem;font-weight:600;font-family:var(--mono);color:var(--text2);margin-bottom:3px;}
+.cal-d.today .cal-dn{color:var(--neon);}
+.cal-dot{font-size:.56rem;background:var(--neon-glow);color:var(--neon);padding:1px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);}
+.cal-sel{margin-top:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;}
+
+/* ALARM PAGE */
+.add-alarm-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1px dashed var(--border2);border-radius:var(--radius);background:none;color:var(--text2);font-size:.82rem;font-weight:500;cursor:pointer;transition:var(--tr);font-family:var(--mono);letter-spacing:.5px;margin-bottom:1rem;}
+.add-alarm-btn:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-glow);}
+.alarm-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;align-items:center;gap:12px;margin-bottom:6px;animation:fadeUp .2s ease both;transition:var(--tr);}
+.alarm-card:hover{border-color:var(--pink);background:var(--surface2);}
+.alarm-card.fired-card{opacity:.5;}
+.alarm-ring{width:40px;height:40px;border-radius:50%;border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.alarm-ring.active{animation:ringPulse 2s ease infinite;}
+.alarm-ring.done{border-color:var(--text3);}
+.alarm-info{flex:1;min-width:0;}
+.alarm-name{font-size:.88rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.alarm-time-str{font-family:var(--mono);font-size:.75rem;color:var(--pink);margin-top:2px;}
+.alarm-time-str.done{color:var(--text3);}
+.alarm-status{display:inline-block;font-size:.62rem;font-family:var(--mono);padding:2px 7px;border-radius:3px;margin-top:3px;}
+.alarm-status.active{background:var(--pink-glow);color:var(--pink);border:1px solid rgba(247,0,255,.2);}
+.alarm-status.done{background:var(--bg2);color:var(--text3);border:1px solid var(--border);}
+.alarm-del{width:30px;height:30px;border:1px solid var(--border2);background:none;border-radius:6px;cursor:pointer;color:var(--text3);transition:var(--tr);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;}
+.alarm-del:hover{background:var(--red-glow);color:var(--red);border-color:var(--red);}
+.live-clock{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--neon);letter-spacing:2px;margin-bottom:1rem;text-align:center;padding:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);}
+
+/* CATEGORY PAGES */
+.cat-hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;margin-bottom:1.2rem;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+.cat-ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.cat-info{flex:1;min-width:0;}
+.cat-info h2{font-family:var(--mono);font-size:1rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.cat-info p{font-size:.82rem;color:var(--text2);line-height:1.5;}
+.cat-stats{display:flex;gap:20px;margin-top:10px;}
+.cs-n{font-family:var(--mono);font-size:1.3rem;font-weight:600;line-height:1;}
+.cs-l{font-size:.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-family:var(--mono);}
+
+/* ABOUT */
+.about-wrap{max-width:620px;}
+.about-hero{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-xl);padding:2rem;margin-bottom:1rem;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(2,6,23,.10);backdrop-filter:blur(14px);}
+.about-hero::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);}
+.about-hero h1{font-family:var(--mono);font-size:1.4rem;color:var(--neon);letter-spacing:3px;margin-bottom:.3rem;}
+.about-hero .sub{font-size:.72rem;color:var(--text3);font-family:var(--mono);letter-spacing:1px;margin-bottom:1rem;}
+.about-hero p{color:var(--text2);font-size:.86rem;line-height:1.7;}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-bottom:.7rem;box-shadow:0 12px 30px rgba(2,6,23,.08);backdrop-filter:blur(10px);}
+.about-card h3{font-family:var(--mono);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:.9rem;}
+.feat-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:.8rem;}
+.feat-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.feat-txt h4{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:2px;}
+.feat-txt p{font-size:.76rem;color:var(--text2);line-height:1.5;}
+.dev-row{display:flex;align-items:center;gap:14px;}
+.dev-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--pink));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1rem;font-weight:700;color:#000;flex-shrink:0;overflow:hidden;position:relative;}
+.vtag{display:inline-flex;align-items:center;gap:6px;background:var(--neon-glow);color:var(--neon);padding:5px 12px;border-radius:var(--radius-sm);font-size:.7rem;font-weight:600;font-family:var(--mono);border:1px solid rgba(0,245,212,.2);letter-spacing:1px;margin-top:.8rem;}
+.kb-row{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:.78rem;align-items:center;}
+.kb-key{font-family:var(--mono);color:var(--neon);background:var(--neon-glow);padding:2px 8px;border-radius:4px;border:1px solid rgba(0,245,212,.2);font-size:.7rem;}
+
+/* PAGES */
+.pv{display:none;}.pv.on{display:block;}
+
+/* MOBILE */
+.mob-btn{display:none;width:36px;height:36px;border:1px solid var(--border2);background:var(--surface);border-radius:var(--radius-sm);cursor:pointer;align-items:center;justify-content:center;font-size:.9rem;color:var(--text2);}
+@media(max-width:768px){
+  .mob-btn{display:flex;}
+  .layout{grid-template-columns:1fr;}
+  .sidebar{position:fixed;left:-260px;top:0;bottom:0;width:248px;transition:left .3s;z-index:200;}
+  .sidebar.open{left:0;}
+  .sob{display:none;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.7);}
+  .sob.show{display:block;}
+  .row2{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .cal-d{min-height:52px;}
+}
+
+/* ANIMATIONS */
+@keyframes floatIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(14px)}}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 var(--pink-glow)}50%{box-shadow:0 0 0 8px transparent}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-grid"></div>
+  <div class="auth-box">
+    <div class="auth-brand"><div class="brand-mark"><img class="app-logo" src="" alt="TMANAGER logo"><span class="logo-fallback" style="display:none;">TS</span></div><div class="brand-name">TMANAGER</div></div>
+    <div class="auth-sub">Task Operating System v3.0</div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" onclick="authTab('login',this)">SIGN IN</button>
+      <button class="auth-tab" onclick="authTab('register',this)">REGISTER</button>
+    </div>
+    <div id="f-login">
+      <div class="fi"><label class="fl">Email Address</label><input type="email" class="fx" id="l-email" placeholder="user@domain.com" autocomplete="email"><div class="auth-err" id="l-err"></div></div>
+      <div class="fi"><label class="fl">Password</label><input type="password" class="fx" id="l-pass" placeholder="••••••••" autocomplete="current-password"></div>
+      <button class="btn-neon" onclick="doLogin()">AUTHENTICATE →</button>
+    </div>
+    <div id="f-reg" style="display:none">
+      <div class="fi"><label class="fl">Full Name</label><input type="text" class="fx" id="r-name" placeholder="Your full name"></div>
+      <div class="fi"><label class="fl">Email Address</label><input type="email" class="fx" id="r-email" placeholder="user@domain.com"><div class="auth-err" id="r-err"></div></div>
+      <div class="fi"><label class="fl">Password</label><input type="password" class="fx" id="r-pass" placeholder="Min 6 characters"></div>
+      <button class="btn-neon" onclick="doRegister()">CREATE ACCOUNT →</button>
+    </div>
+    <div class="auth-foot">Built by <a href="mailto:aphiwesimelane820@gmail.com">Aphiwe Simelane</a></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sob" id="sob" onclick="closeSidebar()"></div>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="s-brand"><div class="s-bm"><img class="app-logo" src="" alt="TMANAGER logo"><span class="logo-fallback" style="display:none;">TS</span></div><div class="s-bn">TMANAGER</div></div> <!-- logo name-->
+      <div class="s-sec">Navigation</div>
+      <button class="si on" id="nav-dashboard" onclick="goto('dashboard',this)"><span class="sico">▸</span>Dashboard<span class="sbadge" id="b-today">0</span></button>
+      <button class="si" id="nav-all" onclick="goto('all-tasks',this)"><span class="sico">≡</span>All Tasks</button>
+      <button class="si" id="nav-calendar" onclick="goto('calendar',this)"><span class="sico">◫</span>Calendar</button>
+      <button class="si" id="nav-alarms" onclick="goto('alarms',this)"><span class="sico">◉</span>Alarms<span class="sbadge w" id="b-alarms">0</span></button>
+      <div class="sdiv"></div>
+      <div class="s-sec">Categories</div>
+      <button class="si" id="nav-work" onclick="goto('cat-work',this)"><span class="sico">💼</span>Work</button>
+      <button class="si" id="nav-personal" onclick="goto('cat-personal',this)"><span class="sico">👤</span>Personal</button>
+      <button class="si" id="nav-health" onclick="goto('cat-health',this)"><span class="sico">❤️</span>Health</button>
+      <button class="si" id="nav-shopping" onclick="goto('cat-shopping',this)"><span class="sico">🛒</span>Shopping</button>
+      <div class="sdiv"></div>
+      <button class="si" id="nav-about" onclick="goto('about',this)"><span class="sico">◎</span>About</button>
+      <div class="sdiv"></div>
+      <div class="s-user">
+        <div class="s-av" id="s-av">AS</div>
+        <div style="flex:1;min-width:0"><div class="s-un" id="s-un">—</div><div class="s-ue" id="s-ue">—</div></div>
+        <button class="s-out" onclick="doLogout()" title="Sign out">↩</button>
+      </div>
+    </nav>
+
+    <!-- RIGHT COLUMN -->
+    <div style="display:flex;flex-direction:column;min-height:100vh;overflow:hidden;">
+
+      <!-- ELEVATED SEARCH BAR -->
+      <div class="search-bar">
+        <span class="search-hint">Search</span>
+        <input type="search" id="s-input" placeholder="Search tasks by title or description..." oninput="doSearch()">
+        <span class="search-shortcut">Ctrl+K = new task</span>
+      </div>
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <button class="mob-btn" onclick="openSidebar()">☰</button>
+        <div class="tb-title"><span id="pg-title">Dashboard</span></div>
+        <div class="tb-right">
+          <button class="tb-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle light / dark mode">☀</button>
+          <button class="tb-add" onclick="openAdd()">+ NEW TASK</button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="content" style="flex:1;overflow-y:auto;">
+
+        <!-- DASHBOARD -->
+        <div class="pv on" id="pv-dashboard">
+          <div class="stats-grid">
+            <div class="stat"><div class="sl">Total</div><div class="sv cn" id="st-total">0</div></div>
+            <div class="stat"><div class="sl">Done</div><div class="sv cg" id="st-done">0</div></div>
+            <div class="stat"><div class="sl">Pending</div><div class="sv ca" id="st-pend">0</div></div>
+            <div class="stat"><div class="sl">Overdue</div><div class="sv cr" id="st-over">0</div></div>
+          </div>
+          <div class="prog">
+            <div class="prog-h"><div class="prog-l">Today's Progress</div><div class="prog-p" id="pp">0%</div></div>
+            <div class="prog-bg"><div class="prog-fill" id="pb" style="width:0%"></div></div>
+          </div>
+          <div class="sh">
+            <div class="sh-t">TODAY'S TASKS</div>
+            <div class="filters">
+              <button class="chip on" onclick="setF('all',this,'today')">ALL</button>
+              <button class="chip" onclick="setF('pending',this,'today')">OPEN</button>
+              <button class="chip" onclick="setF('completed',this,'today')">DONE</button>
+              <button class="chip" onclick="setF('high',this,'today')">HIGH</button>
+            </div>
+          </div>
+          <div class="tasks" id="tl-today"></div>
+        </div>
+
+        <!-- ALL TASKS -->
+        <div class="pv" id="pv-all-tasks">
+          <div class="sh">
+            <div class="sh-t">ALL TASKS</div>
+            <div class="filters">
+              <button class="chip on" onclick="setF('all',this,'all')">ALL</button>
+              <button class="chip" onclick="setF('pending',this,'all')">OPEN</button>
+              <button class="chip" onclick="setF('completed',this,'all')">DONE</button>
+              <button class="chip" onclick="setF('high',this,'all')">HIGH</button>
+            </div>
+          </div>
+          <div class="tasks" id="tl-all"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="pv" id="pv-calendar">
+          <div class="cal-wrap">
+            <div class="cal-nav">
+              <button class="cal-nb" onclick="cm(-1)">← PREV</button>
+              <span class="cal-ml" id="cal-lbl">—</span>
+              <button class="cal-nb" onclick="cm(1)">NEXT →</button>
+              <button class="cal-nb today-btn" onclick="calToday()">TODAY</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <div id="cal-sel"></div>
+        </div>
+
+        <!-- ALARMS -->
+        <div class="pv" id="pv-alarms">
+          <div class="live-clock" id="live-clock">--:--:--</div>
+          <button class="add-alarm-btn" onclick="openAlarmModal()">◉ &nbsp;+ ADD STANDALONE ALARM</button>
+          <div class="sh"><div class="sh-t">ALL ALARMS</div></div>
+          <div id="alarms-list"></div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="pv" id="pv-cat-work"><div id="cat-work-c"></div></div>
+        <div class="pv" id="pv-cat-personal"><div id="cat-personal-c"></div></div>
+        <div class="pv" id="pv-cat-health"><div id="cat-health-c"></div></div>
+        <div class="pv" id="pv-cat-shopping"><div id="cat-shopping-c"></div></div>
+
+        <!-- ABOUT -->
+        <div class="pv" id="pv-about">
+          <div class="about-wrap">
+            <div class="about-hero">
+              <h1>◈ TMANAGER</h1>
+              <div class="sub">Task Operating System — v3.0.0</div>
+              <p>TMANAGER is a next-generation personal task OS built for professionals who need more than a to-do list. Real-time alarms, email reminders, calendar planning, category workspaces, and a dark-native interface — designed to keep you locked in and on track.</p>
+              <div class="vtag">◈ TMANAGER v3.0.0 — FULLY OPERATIONAL</div>
+            </div>
+            <div class="about-card">
+              <h3>Core Features</h3>
+              <div class="feat-row"><div class="feat-ico" style="background:var(--neon-glow);border:1px solid rgba(0,245,212,.2)">⚡</div><div class="feat-txt"><h4>Smart Task Management</h4><p>Create tasks with title, description, priority, category, due date and time. Edit or complete them any time.</p></div></div>
+              <div class="feat-row"><div class="feat-ico" style="background:var(--pink-glow);border:1px solid rgba(247,0,255,.2)">◉</div><div class="feat-txt"><h4>Real-Time Alarm Engine</h4><p>Alarms check every 10 seconds. Browser notification + audio beep fires when your alarm triggers. Works on task alarms and standalone alarms.</p></div></div>
+              <div class="feat-row"><div class="feat-ico" style="background:var(--amber-glow);border:1px solid rgba(255,190,11,.2)">📧</div><div class="feat-txt"><h4>Email Reminders</h4><p>Attach your email to any task. TMANAGER auto-fires in-app reminders 1 hour and 30 minutes before the deadline, with a mailto link to send manually.</p></div></div>
+              <div class="feat-row"><div class="feat-ico" style="background:var(--blue-glow);border:1px solid rgba(61,155,255,.2)">◫</div><div class="feat-txt"><h4>Interactive Calendar</h4><p>Full month calendar view. See tasks on their due dates. Click any day to view, add, or manage tasks for that date.</p></div></div>
+              <div class="feat-row"><div class="feat-ico" style="background:var(--red-glow);border:1px solid rgba(255,56,100,.2)">◧</div><div class="feat-txt"><h4>Category Workspaces</h4><p>Work, Personal, Health, Shopping — each has its own dashboard with stats, completion rate, and filtered task view.</p></div></div>
+            </div>
+            <div class="about-card">
+              <h3>Developer</h3>
+              <div class="dev-row">
+                <div class="dev-av"><img class="app-logo" src="" alt="TMANAGER logo"><span class="logo-fallback" style="display:none;">AS</span></div>
+                <div>
+                  <div style="font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:3px">Aphiwe Simelane</div>
+                  <div style="font-size:.76rem"><a href="mailto:aphiwesimelane820@gmail.com" style="color:var(--neon);text-decoration:none;font-family:var(--mono)">aphiwesimelane820@gmail.com</a></div>
+                  <div style="font-size:.74rem;color:var(--text2);margin-top:4px">Full-Stack Developer · Cape Town, ZA</div>
+                </div>
+              </div>
+            </div>
+            <div class="about-card">
+              <h3>Keyboard Shortcuts</h3>
+              <div class="kb-row">
+                <span class="kb-key">Ctrl+K</span><span style="color:var(--text2);font-size:.8rem">Open New Task modal</span>
+                <span class="kb-key">Escape</span><span style="color:var(--text2);font-size:.8rem">Close any open modal</span>
+                <span class="kb-key">Ctrl+L</span><span style="color:var(--text2);font-size:.8rem">Toggle Light / Dark mode</span>
+                <span class="kb-key">Enter</span><span style="color:var(--text2);font-size:.8rem">Submit auth forms</span>
+              </div>
+            </div>
+            <div class="about-card">
+              <h3>Alarm Notes</h3>
+              <p style="font-size:.8rem;color:var(--text2);line-height:1.65">Keep the browser tab open for alarms to fire. When prompted, click <strong style="color:var(--text)">"Allow"</strong> for browser notifications. The alarm engine runs every <strong style="color:var(--neon)">10 seconds</strong>. For email reminders — NEXUS opens a pre-filled mailto link. To fully automate email delivery, wire up <strong style="color:var(--text)">EmailJS</strong> or a backend SMTP service.</p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="overlay" id="task-modal">
+  <div class="modal">
+    <div class="modal-h"><div class="modal-ttl" id="m-ttl">New Task</div><button class="modal-x" onclick="closeModal('task-modal')">✕</button></div>
+    <div class="fi"><label class="fl">Task Title *</label><input type="text" class="fx" id="m-title" placeholder="What needs to be done?"></div>
+    <div class="fi"><label class="fl">Description</label><textarea class="mta" id="m-desc" placeholder="Add notes or context..."></textarea></div>
+    <div class="row2">
+      <div class="fi"><label class="fl">Priority</label><select class="msel" id="m-pri"><option value="low">LOW</option><option value="medium" selected>MEDIUM</option><option value="high">HIGH</option></select></div>
+      <div class="fi"><label class="fl">Category</label><select class="msel" id="m-cat"><option value="Personal">Personal</option><option value="Work">Work</option><option value="Health">Health</option><option value="Shopping">Shopping</option><option value="Other">Other</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="fi"><label class="fl">Due Date</label><input type="date" class="fx" id="m-date"></div>
+      <div class="fi"><label class="fl">Due Time</label><input type="time" class="fx" id="m-time"></div>
+    </div>
+    <div class="fi">
+      <div class="alarm-box">
+        <div class="alarm-row" onclick="toggleAT()">
+          <span class="alarm-lbl">◉ &nbsp;SET REMINDER ALARM</span>
+          <div class="sw" id="m-sw"></div>
+        </div>
+        <div class="alarm-extra" id="m-ae">
+          <div style="flex:1"><label class="fl" style="font-size:.6rem">Alarm Date</label><input type="date" class="fx" id="a-date" style="padding:8px 10px;font-size:.8rem"></div>
+          <div style="flex:1"><label class="fl" style="font-size:.6rem">Alarm Time</label><input type="time" class="fx" id="a-time" style="padding:8px 10px;font-size:.8rem"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fi">
+      <label class="fl">📧 &nbsp;Email Reminder (optional)</label>
+      <input type="email" class="fx" id="m-email" placeholder="email@example.com — for 1hr &amp; 30min pre-deadline alerts" style="font-size:.82rem">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('task-modal')">CANCEL</button>
+      <button class="btn-save" onclick="saveTask()">SAVE TASK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ALARM MODAL -->
+<div class="overlay" id="alarm-modal">
+  <div class="modal">
+    <div class="modal-h"><div class="modal-ttl">New Alarm</div><button class="modal-x" onclick="closeModal('alarm-modal')">✕</button></div>
+    <div class="fi"><label class="fl">Alarm Label</label><input type="text" class="fx" id="al-label" placeholder="e.g. Take medication, Call John, Meeting..."></div>
+    <div class="row2">
+      <div class="fi"><label class="fl">Date *</label><input type="date" class="fx" id="al-date"></div>
+      <div class="fi"><label class="fl">Time *</label><input type="time" class="fx" id="al-time"></div>
+    </div>
+    <div class="fi"><label class="fl">Repeat</label><select class="msel" id="al-repeat"><option value="none">No repeat — one time</option><option value="daily">Daily</option><option value="weekdays">Weekdays only (Mon–Fri)</option><option value="weekly">Weekly</option></select></div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('alarm-modal')">CANCEL</button>
+      <button class="btn-save" onclick="saveAlarm()" style="background:var(--pink)">◉ &nbsp;SET ALARM</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+'use strict';
+
+let USER=null,TASKS=[],ALARMS=[],EDIT_ID=null,ALARM_ON=false,PAGE='dashboard',CAL_DATE=new Date(),FILTER={today:'all',all:'all'};
+let TICKER=null,CLOCK_T=null;
+
+const DB={
+  get(k,d){try{const v=localStorage.getItem('nx3_'+k);return v!=null?JSON.parse(v):d;}catch{return d;}},
+  set(k,v){try{localStorage.setItem('nx3_'+k,JSON.stringify(v));}catch{}}
+};
+
+
+function loadAppLogo(){
+  const candidates=['logo.png','logo.jpg','logo.jpeg','Logo.png','Logo.jpg','Logo.jpeg','LOGO.PNG','LOGO.JPG','LOGO.JPEG'];
+  const imgs=[...document.querySelectorAll('.app-logo')];
+  const favicon=document.getElementById('site-favicon');
+
+  function useLogo(src){
+    imgs.forEach(img=>{
+      img.src=src;
+      img.style.display='block';
+      const fallback=img.nextElementSibling;
+      if(fallback&&fallback.classList.contains('logo-fallback')) fallback.style.display='none';
+    });
+    if(favicon) favicon.href=src;
+  }
+
+  function showFallback(){
+    imgs.forEach(img=>{
+      img.style.display='none';
+      const fallback=img.nextElementSibling;
+      if(fallback&&fallback.classList.contains('logo-fallback')) fallback.style.display='flex';
+    });
+  }
+
+  let i=0;
+  const tryNext=()=>{
+    if(i>=candidates.length){showFallback(); return;}
+    const src=candidates[i++];
+    const test=new Image();
+    test.onload=()=>useLogo(src);
+    test.onerror=tryNext;
+    test.src=src+'?v='+Date.now();
+  };
+  tryNext();
+}
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2);}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function nowDT(){return new Date().toISOString().slice(0,16);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtDate(d){
+  if(!d)return '';
+  const t=todayStr();
+  const tmr=new Date();tmr.setDate(tmr.getDate()+1);
+  const ts=tmr.toISOString().slice(0,10);
+  if(d===t)return'TODAY';if(d===ts)return'TOMORROW';
+  return new Date(d+'T00:00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short'}).toUpperCase();
+}
+function fmtDT(d,t){return d&&t?`${fmtDate(d)} @ ${t}`:(d?fmtDate(d):(t||''));}
+
+function init(){
+  loadAppLogo();
+  const th=DB.get('theme','dark');
+  document.documentElement.setAttribute('data-theme',th);
+  updateThemeBtn(th);
+  if('Notification'in window&&Notification.permission==='default'){
+    Notification.requestPermission().then(p=>{if(p==='granted')toast('◉','NOTIFICATIONS ENABLED','Browser alerts are active.','ok');});
+  }
+  const u=DB.get('cu',null);
+  if(u){USER=u;loadData();showApp();}
+}
+
+function loadData(){
+  TASKS=DB.get('t_'+USER.email,[]);
+  ALARMS=DB.get('a_'+USER.email,[]);
+}
+function saveTasks(){DB.set('t_'+USER.email,TASKS);}
+function saveAlarms(){DB.set('a_'+USER.email,ALARMS);}
+
+function authTab(tab,btn){
+  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('f-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('f-reg').style.display=tab==='register'?'block':'none';
+}
+
+function doLogin(){
+  const em=document.getElementById('l-email').value.trim();
+  const pw=document.getElementById('l-pass').value;
+  const err=document.getElementById('l-err');
+  err.style.display='none';
+  if(!em||!pw){err.textContent='Please fill in all fields';err.style.display='block';return;}
+  const us=DB.get('users',{});
+  if(!us[em]){err.textContent='No account found. Please register first';err.style.display='block';return;}
+  if(us[em].pw!==btoa(pw)){err.textContent='Incorrect password';err.style.display='block';return;}
+  USER={email:em,name:us[em].name};DB.set('cu',USER);loadData();showApp();
+}
+
+function doRegister(){
+  const nm=document.getElementById('r-name').value.trim();
+  const em=document.getElementById('r-email').value.trim();
+  const pw=document.getElementById('r-pass').value;
+  const err=document.getElementById('r-err');
+  err.style.display='none';
+  if(!nm||!em||!pw){err.textContent='All fields are required';err.style.display='block';return;}
+  if(!em.includes('@')){err.textContent='Please enter a valid email address';err.style.display='block';return;}
+  if(pw.length<6){err.textContent='Password is too short (minimum 6 characters)';err.style.display='block';return;}
+  const us=DB.get('users',{});
+  if(us[em]){err.textContent='Account already exists. Please sign in instead';err.style.display='block';return;}
+  us[em]={name:nm,pw:btoa(pw)};DB.set('users',us);
+  USER={email:em,name:nm};DB.set('cu',USER);loadData();
+  toast('◈','ACCOUNT CREATED',`Welcome, ${nm}!`,'ok');showApp();
+}
+
+function doLogout(){
+  if(TICKER)clearInterval(TICKER);
+  if(CLOCK_T)clearInterval(CLOCK_T);
+  USER=null;TASKS=[];ALARMS=[];DB.set('cu',null);
+  document.getElementById('app').style.display='none';
+  document.getElementById('auth-screen').style.display='flex';
+}
+
+function showApp(){
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  const init=USER.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const sAvFallback=document.getElementById('s-av-fallback');
+  if(sAvFallback) sAvFallback.textContent=init;
+  document.getElementById('s-un').textContent=USER.name;
+  document.getElementById('s-ue').textContent=USER.email;
+  document.getElementById('m-date').value=todayStr();
+  document.getElementById('al-date').value=todayStr();
+  document.getElementById('m-email').value=USER.email||'';
+  startTickers();
+  renderAll();
+}
+
+function startTickers(){
+  if(TICKER)clearInterval(TICKER);
+  if(CLOCK_T)clearInterval(CLOCK_T);
+  checkAlarms();
+  TICKER=setInterval(checkAlarms,10000);
+  CLOCK_T=setInterval(()=>{
+    const el=document.getElementById('live-clock');
+    if(el)el.textContent=new Date().toLocaleTimeString('en-ZA',{hour12:false});
+  },1000);
+}
+
+function checkAlarms(){
+  if(!USER)return;
+  const now=nowDT();
+  const nowMs=Date.now();
+  let changed=false;
+
+  TASKS.forEach(t=>{
+    if(t.alarm&&t.alarm.date&&t.alarm.time&&!t.alarm.fired&&!t.done){
+      if(`${t.alarm.date}T${t.alarm.time}`<=now){
+        t.alarm.fired=true;changed=true;
+        fireAlarm(`ALARM: ${t.title}`,`Task due: ${fmtDT(t.date,t.time)}`);
+      }
+    }
+    if(t.reminderEmail&&t.date&&t.time&&!t.done){
+      const dueMs=new Date(`${t.date}T${t.time}`).getTime();
+      const diffMin=(dueMs-nowMs)/60000;
+      if(!t._r60&&diffMin<=60&&diffMin>54){t._r60=true;changed=true;sendEmailReminder(t,'1 HOUR');}
+      if(!t._r30&&diffMin<=30&&diffMin>24){t._r30=true;changed=true;sendEmailReminder(t,'30 MINUTES');}
+    }
+  });
+
+  ALARMS.forEach(a=>{
+    if(!a.fired&&a.date&&a.time){
+      if(`${a.date}T${a.time}`<=now){
+        a.fired=true;changed=true;
+        fireAlarm(a.label||'ALARM',`Set for ${fmtDT(a.date,a.time)}`);
+        if(a.repeat&&a.repeat!=='none')reschedule(a);
+      }
+    }
+  });
+
+  if(changed){saveTasks();saveAlarms();renderAlarms();updateBadges();}
+}
+
+function fireAlarm(title,msg){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast alarm-t';
+  el.style.cssText='box-shadow:0 0 30px var(--pink-glow);border-color:var(--pink);';
+  el.innerHTML=`<span class="t-ico" style="animation:shake .5s ease 3;display:inline-block;font-size:1.3rem">🔔</span><div style="flex:1"><div class="t-ttl" style="color:var(--pink)">${esc(title)}</div><div class="t-msg">${esc(msg)}</div></div><button class="t-x" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.animation='fadeOut .3s ease forwards';setTimeout(()=>el.remove(),300);},10000);
+  if(Notification.permission==='granted'){
+    try{
+      const n=new Notification('◈ NEXUS ALARM',{body:`${title}\n${msg}`,requireInteraction:true,tag:'nexus-'+Date.now()});
+      n.onclick=()=>{window.focus();n.close();};
+    }catch(e){}
+  }
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [0,250,500].forEach(d=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.type='sine';o.frequency.value=880;
+      g.gain.setValueAtTime(0.25,ctx.currentTime+d/1000);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+d/1000+0.35);
+      o.start(ctx.currentTime+d/1000);o.stop(ctx.currentTime+d/1000+0.35);
+    });
+  }catch(e){}
+}
+
+function sendEmailReminder(task,label){
+  const sub=encodeURIComponent(`[NEXUS REMINDER] "${task.title}" — due in ${label}`);
+  const body=encodeURIComponent(`Hi,\n\nThis is your NEXUS reminder:\n\nTask: ${task.title}\nDue: ${task.date} ${task.time||''}\nPriority: ${(task.pri||'').toUpperCase()}\n${task.desc?'\nNotes: '+task.desc+'\n':''}\nStay on track!\n— NEXUS Task OS`);
+  const mailto=`mailto:${task.reminderEmail}?subject=${sub}&body=${body}`;
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast ok';
+  el.innerHTML=`<span class="t-ico">📧</span><div style="flex:1"><div class="t-ttl">EMAIL: DUE IN ${esc(label)}</div><div class="t-msg">"${esc(task.title)}"</div><a href="${mailto}" target="_blank" style="font-size:.7rem;color:var(--neon);font-family:var(--mono);margin-top:4px;display:block;text-decoration:none">→ OPEN EMAIL CLIENT</a></div><button class="t-x" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.animation='fadeOut .3s ease forwards';setTimeout(()=>el.remove(),300);},20000);
+}
+
+function reschedule(a){
+  const d=new Date(`${a.date}T${a.time}`);
+  if(a.repeat==='daily')d.setDate(d.getDate()+1);
+  else if(a.repeat==='weekly')d.setDate(d.getDate()+7);
+  else if(a.repeat==='weekdays'){d.setDate(d.getDate()+1);while([0,6].includes(d.getDay()))d.setDate(d.getDate()+1);}
+  a.date=d.toISOString().slice(0,10);
+  a.time=d.toTimeString().slice(0,5);
+  a.fired=false;
+}
+
+function openAdd(){
+  EDIT_ID=null;
+  document.getElementById('m-ttl').textContent='New Task';
+  document.getElementById('m-title').value='';
+  document.getElementById('m-desc').value='';
+  document.getElementById('m-pri').value='medium';
+  document.getElementById('m-cat').value='Personal';
+  document.getElementById('m-date').value=todayStr();
+  document.getElementById('m-time').value='';
+  document.getElementById('a-date').value='';
+  document.getElementById('a-time').value='';
+  document.getElementById('m-email').value=USER.email||'';
+  ALARM_ON=false;
+  document.getElementById('m-sw').classList.remove('on');
+  document.getElementById('m-ae').classList.remove('show');
+  openModal('task-modal');
+  setTimeout(()=>document.getElementById('m-title').focus(),150);
+}
+
+function openEdit(id){
+  const t=TASKS.find(x=>x.id===id);if(!t)return;
+  EDIT_ID=id;
+  document.getElementById('m-ttl').textContent='Edit Task';
+  document.getElementById('m-title').value=t.title;
+  document.getElementById('m-desc').value=t.desc||'';
+  document.getElementById('m-pri').value=t.pri||'medium';
+  document.getElementById('m-cat').value=t.cat||'Personal';
+  document.getElementById('m-date').value=t.date||'';
+  document.getElementById('m-time').value=t.time||'';
+  document.getElementById('m-email').value=t.reminderEmail||USER.email||'';
+  ALARM_ON=!!(t.alarm&&t.alarm.date&&t.alarm.time);
+  document.getElementById('m-sw').classList.toggle('on',ALARM_ON);
+  document.getElementById('m-ae').classList.toggle('show',ALARM_ON);
+  document.getElementById('a-date').value=t.alarm?.date||'';
+  document.getElementById('a-time').value=t.alarm?.time||'';
+  openModal('task-modal');
+}
+
+function saveTask(){
+  const title=document.getElementById('m-title').value.trim();
+  if(!title){toast('⚠','ERROR','Task title is required.','err');return;}
+  const aDate=document.getElementById('a-date').value;
+  const aTime=document.getElementById('a-time').value;
+  if(ALARM_ON&&(!aDate||!aTime)){toast('⚠','ERROR','Set both alarm date and time.','err');return;}
+  if(ALARM_ON&&`${aDate}T${aTime}`<=nowDT()){toast('⚠','ERROR','Alarm must be in the future.','err');return;}
+  const alarm=ALARM_ON?{date:aDate,time:aTime,fired:false}:null;
+  const email=document.getElementById('m-email').value.trim()||null;
+  const data={title,desc:document.getElementById('m-desc').value.trim(),pri:document.getElementById('m-pri').value,cat:document.getElementById('m-cat').value,date:document.getElementById('m-date').value,time:document.getElementById('m-time').value,alarm,reminderEmail:email,_r60:false,_r30:false};
+  if(EDIT_ID){
+    const i=TASKS.findIndex(x=>x.id===EDIT_ID);
+    if(i>-1){TASKS[i]={...TASKS[i],...data};toast('✏','UPDATED','Task saved.','ok');}
+  }else{
+    TASKS.unshift({id:uid(),...data,done:false,at:Date.now()});
+    toast('◈','TASK ADDED','Initialized in system.','ok');
+  }
+  saveTasks();closeModal('task-modal');renderAll();checkAlarms();
+}
+
+function toggleTask(id){
+  const t=TASKS.find(x=>x.id===id);if(!t)return;
+  t.done=!t.done;saveTasks();renderAll();
+}
+
+function deleteTask(id,e){
+  if(e)e.stopPropagation();
+  TASKS=TASKS.filter(x=>x.id!==id);
+  saveTasks();renderAll();toast('🗑','DELETED','Task removed.','ok');
+}
+
+function toggleAT(){
+  ALARM_ON=!ALARM_ON;
+  document.getElementById('m-sw').classList.toggle('on',ALARM_ON);
+  document.getElementById('m-ae').classList.toggle('show',ALARM_ON);
+}
+
+function openAlarmModal(){
+  document.getElementById('al-label').value='';
+  document.getElementById('al-date').value=todayStr();
+  document.getElementById('al-time').value='';
+  document.getElementById('al-repeat').value='none';
+  openModal('alarm-modal');
+  setTimeout(()=>document.getElementById('al-label').focus(),150);
+}
+
+function saveAlarm(){
+  const label=document.getElementById('al-label').value.trim()||'Alarm';
+  const date=document.getElementById('al-date').value;
+  const time=document.getElementById('al-time').value;
+  if(!date||!time){toast('⚠','ERROR','Date and time are required.','err');return;}
+  if(`${date}T${time}`<=nowDT()){toast('⚠','ERROR','Alarm must be set in the future.','err');return;}
+  ALARMS.unshift({id:uid(),label,date,time,repeat:document.getElementById('al-repeat').value,fired:false,at:Date.now()});
+  saveAlarms();closeModal('alarm-modal');
+  renderAlarms();updateBadges();
+  toast('◉','ALARM SET',`"${label}" — ${fmtDT(date,time)}`,'ok');
+}
+
+function deleteAlarm(id,e){
+  if(e)e.stopPropagation();
+  ALARMS=ALARMS.filter(x=>x.id!==id);
+  saveAlarms();renderAlarms();updateBadges();
+  toast('🗑','ALARM REMOVED','Done.','ok');
+}
+
+function renderAll(){
+  updateStats();renderToday();renderAllTasks();renderAlarms();renderCalendar();renderCategories();updateBadges();
+}
+
+function updateStats(){
+  const today=todayStr();
+  const total=TASKS.length,done=TASKS.filter(t=>t.done).length;
+  const over=TASKS.filter(t=>!t.done&&t.date&&t.date<today).length;
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-done').textContent=done;
+  document.getElementById('st-pend').textContent=total-done;
+  document.getElementById('st-over').textContent=over;
+  const td=TASKS.filter(t=>t.date===today);
+  const tdd=td.filter(t=>t.done).length;
+  const pct=td.length?Math.round(tdd/td.length*100):0;
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('pp').textContent=pct+'%';
+}
+
+function getF(scope,fkey){
+  let list=[...TASKS];
+  const f=FILTER[fkey||'all'];
+  if(scope==='today')list=list.filter(t=>t.date===todayStr());
+  const q=document.getElementById('s-input').value.trim().toLowerCase();
+  if(q)list=list.filter(t=>t.title.toLowerCase().includes(q)||(t.desc||'').toLowerCase().includes(q));
+  if(f==='pending')list=list.filter(t=>!t.done);
+  else if(f==='completed')list=list.filter(t=>t.done);
+  else if(f==='high')list=list.filter(t=>t.pri==='high');
+  return list;
+}
+
+function renderToday(){renderList(document.getElementById('tl-today'),getF('today','today'));}
+function renderAllTasks(){renderList(document.getElementById('tl-all'),getF('all','all'));}
+
+function renderList(c,list){
+  if(!list.length){c.innerHTML=`<div class="empty"><div class="empty-ico">[ ]</div><h3>NO TASKS FOUND</h3><p>Click + New Task to get started.</p></div>`;return;}
+  c.innerHTML=list.map((t,i)=>tcH(t,i)).join('');
+}
+
+function tcH(t,i=0){
+  const today=todayStr();
+  const ov=!t.done&&t.date&&t.date<today;
+  const dl=t.date?fmtDate(t.date):'';
+  const tl=t.time?` ${t.time}`:'';
+  const al=t.alarm?.date?`◉ ${fmtDT(t.alarm.date,t.alarm.time)}${t.alarm.fired?' ✓':''}`:'';
+  const pp=t.pri==='high'?'ph':t.pri==='medium'?'pm':'pl';
+  return `<div class="tc ${t.done?'done':''}" style="animation-delay:${i*16}ms" onclick="openEdit('${t.id}')">
+    <button class="tc-ck ${t.done?'on':''}" onclick="event.stopPropagation();toggleTask('${t.id}')"></button>
+    <div class="tc-body">
+      <div class="tc-t">${esc(t.title)}</div>
+      ${t.desc?`<div class="tc-d">${esc(t.desc)}</div>`:''}
+      <div class="tc-meta">
+        <span class="pill ${pp}">${(t.pri||'LOW').toUpperCase()}</span>
+        <span class="pill pcat">${esc(t.cat||'')}</span>
+        ${dl?`<span class="pill ${ov?'ph':'pd'}">${ov?'⚠ ':''}${dl}${tl}</span>`:''}
+        ${al?`<span class="pill pa">${al}</span>`:''}
+        ${t.reminderEmail?`<span class="pill pem">📧 EMAIL</span>`:''}
+      </div>
+    </div>
+    <div class="tc-acts" onclick="event.stopPropagation()">
+      <button class="tc-ab" onclick="openEdit('${t.id}')" title="Edit">✏</button>
+      <button class="tc-ab del" onclick="deleteTask('${t.id}',event)" title="Delete">✕</button>
+    </div>
+  </div>`;
+}
+
+function renderAlarms(){
+  const c=document.getElementById('alarms-list');
+  const tA=TASKS.filter(t=>t.alarm?.date&&t.alarm?.time&&!t.done).map(t=>({
+    id:'tk_'+t.id,label:t.title,date:t.alarm.date,time:t.alarm.time,
+    fired:t.alarm.fired,isTask:true,sub:`Task · ${t.cat||''} · ${t.pri||''} priority`
+  }));
+  const sA=ALARMS.map(a=>({...a,isTask:false,sub:a.repeat!=='none'?`Repeats: ${a.repeat}`:null}));
+  const all=[...tA,...sA].sort((a,b)=>{
+    if(!a.fired&&b.fired)return -1;if(a.fired&&!b.fired)return 1;
+    return `${a.date}T${a.time}`<`${b.date}T${b.time}`?-1:1;
+  });
+  updateBadges();
+  if(!all.length){
+    c.innerHTML=`<div class="empty"><div class="empty-ico">◎</div><h3>NO ALARMS SET</h3><p>Click + Add Standalone Alarm above, or enable an alarm when creating a task.</p></div>`;
+    return;
+  }
+  c.innerHTML=all.map((a,i)=>`
+    <div class="alarm-card ${a.fired?'fired-card':''}" style="animation-delay:${i*18}ms">
+      <div class="alarm-ring ${a.fired?'done':'active'}">🔔</div>
+      <div class="alarm-info">
+        <div class="alarm-name">${esc(a.label)}</div>
+        <div class="alarm-time-str ${a.fired?'done':''}">
+          ${fmtDT(a.date,a.time)} &nbsp;·&nbsp; ${esc(a.date||'')}
+        </div>
+        ${a.sub?`<div style="font-size:.62rem;color:var(--text3);font-family:var(--mono);margin-top:1px">${esc(a.sub)}</div>`:''}
+        <span class="alarm-status ${a.fired?'done':'active'}">${a.fired?'FIRED':'ACTIVE'}</span>
+      </div>
+      ${!a.isTask?`<button class="alarm-del" onclick="deleteAlarm('${a.id}',event)">✕</button>`:''}
+    </div>`).join('');
+}
+
+function renderCalendar(){
+  const yr=CAL_DATE.getFullYear(),mo=CAL_DATE.getMonth();
+  document.getElementById('cal-lbl').textContent=
+    new Date(yr,mo,1).toLocaleDateString('en-ZA',{month:'long',year:'numeric'}).toUpperCase();
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const first=new Date(yr,mo,1).getDay();
+  const dim=new Date(yr,mo+1,0).getDate();
+  const today=todayStr();
+  let h=days.map(d=>`<div class="cal-dl">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+=`<div class="cal-d other"><div class="cal-dn"></div></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dt=TASKS.filter(t=>t.date===ds);
+    const it=ds===today;
+    h+=`<div class="cal-d ${it?'today':''}" onclick="showCalDay('${ds}')">
+      <div class="cal-dn">${d}</div>
+      ${dt.slice(0,2).map(t=>`<div class="cal-dot">${esc(t.title)}</div>`).join('')}
+      ${dt.length>2?`<div class="cal-dot" style="color:var(--text3)">+${dt.length-2}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=h;
+}
+
+function showCalDay(ds){
+  const dt=TASKS.filter(t=>t.date===ds);
+  const c=document.getElementById('cal-sel');
+  c.innerHTML=`<div class="cal-sel">
+    <div class="sh">
+      <div class="sh-t">TASKS — ${fmtDate(ds)||ds}</div>
+      <button onclick="openAddOnDate('${ds}')" style="background:var(--neon);border:none;border-radius:var(--radius-sm);color:#000;font-size:.7rem;font-weight:700;padding:5px 12px;cursor:pointer;font-family:var(--mono)">+ ADD FOR THIS DAY</button>
+    </div>
+    ${dt.length?`<div class="tasks">${dt.map(t=>tcH(t)).join('')}</div>`:`<div class="empty" style="padding:1.5rem 0"><div class="empty-ico">◫</div><h3>NO TASKS FOR THIS DAY</h3><p>Click + Add for This Day to schedule one.</p></div>`}
+  </div>`;
+}
+
+function openAddOnDate(ds){openAdd();setTimeout(()=>{document.getElementById('m-date').value=ds;},120);}
+function calToday(){CAL_DATE=new Date();renderCalendar();document.getElementById('cal-sel').innerHTML='';}
+function cm(d){CAL_DATE.setMonth(CAL_DATE.getMonth()+d);renderCalendar();document.getElementById('cal-sel').innerHTML='';}
+
+const CAT_CFG={
+  Work:{ico:'💼',color:'var(--blue)',bg:'var(--blue-glow)',bd:'rgba(61,155,255,.2)',id:'work',desc:'Professional tasks, meetings, deadlines, and deliverables.'},
+  Personal:{ico:'👤',color:'var(--neon)',bg:'var(--neon-glow)',bd:'rgba(0,245,212,.2)',id:'personal',desc:'Personal errands, goals, hobbies, and life admin.'},
+  Health:{ico:'❤️',color:'var(--red)',bg:'var(--red-glow)',bd:'rgba(255,56,100,.2)',id:'health',desc:'Fitness, medical appointments, wellness habits, and mental health.'},
+  Shopping:{ico:'🛒',color:'var(--amber)',bg:'var(--amber-glow)',bd:'rgba(255,190,11,.2)',id:'shopping',desc:'Shopping lists, purchase reminders, and wishlists.'}
+};
+
+function renderCategories(){
+  Object.entries(CAT_CFG).forEach(([cat,m])=>{
+    const el=document.getElementById(`cat-${m.id}-c`);if(!el)return;
+    const all=TASKS.filter(t=>t.cat===cat);
+    const done=all.filter(t=>t.done).length;
+    const pend=all.filter(t=>!t.done).length;
+    const over=all.filter(t=>!t.done&&t.date&&t.date<todayStr()).length;
+    const pct=all.length?Math.round(done/all.length*100):0;
+    el.innerHTML=`
+      <div class="cat-hero">
+        <div class="cat-ico" style="background:${m.bg};border:1px solid ${m.bd}">${m.ico}</div>
+        <div class="cat-info">
+          <h2 style="color:${m.color}">${cat.toUpperCase()}</h2>
+          <p>${m.desc}</p>
+          <div class="cat-stats">
+            <div><div class="cs-n" style="color:${m.color}">${all.length}</div><div class="cs-l">Total</div></div>
+            <div><div class="cs-n" style="color:var(--green)">${done}</div><div class="cs-l">Done</div></div>
+            <div><div class="cs-n" style="color:var(--amber)">${pend}</div><div class="cs-l">Open</div></div>
+            <div><div class="cs-n" style="color:var(--red)">${over}</div><div class="cs-l">Overdue</div></div>
+          </div>
+        </div>
+        <button onclick="openAddInCat('${cat}')" style="background:${m.color};border:none;border-radius:var(--radius-sm);color:#000;font-size:.76rem;font-weight:700;padding:8px 14px;cursor:pointer;font-family:var(--mono);white-space:nowrap;align-self:flex-start">+ ADD TASK</button>
+      </div>
+      ${all.length?`<div class="prog" style="margin-bottom:1rem"><div class="prog-h"><div class="prog-l">${cat.toUpperCase()} COMPLETION</div><div class="prog-p" style="color:${m.color}">${pct}%</div></div><div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${m.color}"></div></div></div>`:''}
+      <div class="sh"><div class="sh-t" style="color:${m.color}">${cat.toUpperCase()} TASKS</div></div>
+      <div class="tasks">${all.length?all.map(t=>tcH(t)).join(''):`<div class="empty"><div class="empty-ico" style="color:${m.color}">${m.ico}</div><h3>NO ${cat.toUpperCase()} TASKS</h3><p>Click + Add Task above to create one.</p></div>`}</div>
+    `;
+  });
+}
+
+function openAddInCat(cat){openAdd();setTimeout(()=>{document.getElementById('m-cat').value=cat;},120);}
+
+function setF(f,el,scope){
+  FILTER[scope]=f;
+  el.closest('.filters').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(scope==='today')renderToday();else renderAllTasks();
+}
+
+function doSearch(){renderToday();renderAllTasks();}
+
+function updateBadges(){
+  const td=TASKS.filter(t=>t.date===todayStr()&&!t.done).length;
+  document.getElementById('b-today').textContent=td;
+  const active=TASKS.filter(t=>t.alarm?.date&&!t.alarm?.fired&&!t.done).length+
+               ALARMS.filter(a=>!a.fired).length;
+  document.getElementById('b-alarms').textContent=active;
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+function goto(page,el){
+  PAGE=page;
+  document.querySelectorAll('.pv').forEach(v=>v.classList.remove('on'));
+  const pv=document.getElementById('pv-'+page);
+  if(pv)pv.classList.add('on');
+  document.querySelectorAll('.si').forEach(b=>b.classList.remove('on'));
+  if(el)el.classList.add('on');
+  const map={dashboard:'Dashboard','all-tasks':'All Tasks',calendar:'Calendar',alarms:'Alarms',
+    'cat-work':'Work','cat-personal':'Personal','cat-health':'Health','cat-shopping':'Shopping',about:'About'};
+  document.getElementById('pg-title').textContent=map[page]||page.toUpperCase();
+  closeSidebar();
+  if(page==='calendar')renderCalendar();
+  if(page.startsWith('cat-'))renderCategories();
+  if(page==='alarms'){renderAlarms();}
+}
+
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sob').classList.add('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sob').classList.remove('show');}
+
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const nxt=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',nxt);
+  DB.set('theme',nxt);updateThemeBtn(nxt);
+}
+function updateThemeBtn(t){const b=document.getElementById('theme-btn');if(b)b.textContent=t==='dark'?'☀':'☾';}
+
+function toast(icon,title,msg,type=''){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML=`<span class="t-ico">${icon}</span><div style="flex:1"><div class="t-ttl">${esc(title)}</div><div class="t-msg">${esc(msg)}</div></div><button class="t-x" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.animation='fadeOut .3s ease forwards';setTimeout(()=>el.remove(),300);},5000);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal('task-modal');closeModal('alarm-modal');}
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();if(USER)openAdd();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='l'){e.preventDefault();toggleTheme();}
+  if(e.key==='Enter'){
+    if(document.activeElement===document.getElementById('l-pass'))doLogin();
+    if(document.activeElement===document.getElementById('r-pass'))doRegister();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
